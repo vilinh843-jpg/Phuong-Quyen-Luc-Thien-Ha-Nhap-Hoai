@@ -1091,6 +1091,7 @@
           address: "Bệ Hạ / Trẫm",
           spot: "Hoàng Thành · Phượng Nghi Điện",
           axes: "Uy Quyền 62 · Dân Tâm 60 · Quân Lực 58 · Ngân Khố 50 · Ổn Định 52",
+          defaultHarem: "Thẩm Thanh Huyền (Quý Quân) · Tạ Vô Cữu (Ám Vệ cận thân)",
           strength: "Nắm Ngọc Tỷ, quyền phế lập quan lại và đặc quyền tuyển tú toàn thiên hạ.",
           pressure: "Phe cựu tộc đang thăm dò uy quyền; quốc khố hao hụt vì biên ải Bắc Cương."
         },
@@ -1100,6 +1101,7 @@
           address: "Tướng Quân / Bản Soái",
           spot: "Bắc Cương Nhạn Môn Quan · Soái Phủ",
           axes: "Uy Quyền 70 · Dân Tâm 68 · Quân Lực 82 · Ngân Khố 48 · Ổn Định 50",
+          defaultHarem: "Tiêu Lẫm (Phó tướng/Con tin) · A Sử Na Trác (Tù binh Bắc Địch)",
           strength: "Cầm nửa binh phù Đại Chu, sĩ khí quân đội cực cao, được đặc chỉ lập Hậu Viện.",
           pressure: "Công cao chấn chủ, triều đình luôn tìm cớ tước binh quyền và chèn ép quân lương."
         },
@@ -1109,6 +1111,7 @@
           address: "Điện Hạ / Bản Vương",
           spot: "Thiên Phượng Kinh Thành · Nhiếp Chính Vương Phủ",
           axes: "Uy Quyền 74 · Dân Tâm 52 · Quân Lực 66 · Ngân Khố 65 · Ổn Định 54",
+          defaultHarem: "Mộ Dung Tuyết (Thanh khách đắc sủng) · Lục Chiêu Dương (Đô đốc Cấm Vệ)",
           strength: "Nắm thực quyền giám quốc, mạng lưới tình báo sâu rộng, ít bị trói tay bởi lễ giáo.",
           pressure: "Bị phái thanh lưu công kích là chuyên quyền; hoàng thất và Phục Càn Hội dòm ngó."
         },
@@ -1118,6 +1121,7 @@
           address: "Thừa Tướng / Đại Nhân",
           spot: "Thiên Phượng Kinh Thành · Thanh Phong Các",
           axes: "Uy Quyền 66 · Dân Tâm 64 · Quân Lực 45 · Ngân Khố 78 · Ổn Định 62",
+          defaultHarem: "Tô Vãn Ngưng (Đối tác kinh tài) · Bạch Chỉ Hàn (Phủ y bí mật)",
           strength: "Đứng đầu bách quan văn thần, nắm thuế khóa, khoa cử và mạch máu thương hội.",
           pressure: "Thiếu binh quyền trực tiếp; dễ trở thành mục tiêu thanh trừng của phe đối lập."
         }
@@ -1127,7 +1131,7 @@
       const CHARACTERS = [
         {
           name: "Thẩm Thanh Huyền",
-          title: "Thẩm Quý Quân · Đích Thứ Tử Thế Gia",
+          title: "Thứ Tử Thế Gia · Quý Quân (Tuyến Nữ Đế)",
           group: "Nam",
           region: "Kinh Thành",
           faction: "Thế Gia Kinh Thành",
@@ -1164,7 +1168,7 @@
           group: "Nam",
           region: "Bắc Cương",
           faction: "Thiết Lang Hãn Quốc",
-          look: "Cao gần chín thước, tóc tết bím thảo nguyên, mắt xám hổ phách hoang dã, vai ngực săn chắc đầy vết xước cũ, cổ tay mang vòng xích bạc mỏng.",
+          look: "Cao hơn tám thước, tóc tết bím thảo nguyên, mắt xám hổ phách hoang dã, vai ngực săn chắc đầy vết xước cũ, cổ tay mang vòng xích bạc mỏng.",
           persona: "Cảnh giới Nhất Lưu đỉnh phong. Sinh ra trong xã hội trọng nam Bắc Địch, khinh miệt nữ chế Đại Chu; bị bắt làm chiến lợi phẩm dâng vào hậu cung — kiêu ngạo như sói hoang.",
           dynamic: "Mâu thuẫn chinh phục dữ dội: ban đầu kháng cự quyết liệt vì sĩ diện, nhưng bản tính thảo nguyên tôn thờ kẻ mạnh sẽ bùng cháy nếu bị bạn khuất phục hoàn toàn.",
           stats: { sung_ai: 20, tam_y: 10, da_tam: 80, quy_phuc: 15 }
@@ -1310,12 +1314,13 @@
         { cmd: "/map", desc: "Xem Bản Đồ 6 Vùng Lãnh Thổ Đại Chu và vị trí hiện tại của bạn." },
         { cmd: "/dossier", desc: "Xem Hồ Sơ các nhân vật đã chạm trán (chỉ hiện thông tin bạn đã biết trong truyện)." },
         { cmd: "/chronicle", desc: "Xem Biên Niên Sử các biến cố triều chính, chiến sự và cung đấu gần nhất." },
-        { cmd: "/nsfw vừa", desc: "Đổi mức NSFW: /nsfw nhẹ (16+) · /nsfw vừa (R18 mặc định) · /nsfw nặng (R21+) · /nsfw off · /nsfw on." },
+        { cmd: "/nsfw vừa", desc: "Xem/đổi mức NSFW: /nsfw (xem trạng thái) · /nsfw nhẹ (16+) · /nsfw vừa (R18 mặc định) · /nsfw nặng (R21+) · /nsfw off · /nsfw on." },
         { cmd: "/dark vừa", desc: "Chỉnh độ khốc liệt triều cục & cung đấu: /dark nhẹ · /dark vừa · /dark nặng." },
         { cmd: "/tua 3 ngày", desc: "Tua nhanh thời gian, hành trình hoặc nhảy tới mốc sự kiện (vd: /tua tới buổi đại triều)." },
         { cmd: "/length 2", desc: "Đổi độ dài lượt truyện: /length 1 (Gọn) · /length 2 (Vừa) · /length 3 (Đại cảnh)." },
         { cmd: "/recap", desc: "Tóm tắt nhanh tình hình quyền lực, hậu cung và mối nguy gần nhất." },
-        { cmd: "/gm ", desc: "Hỏi riêng Quản Trò về luật chơi hoặc bối cảnh ngoài truyện mà không đẩy cảnh." }
+        { cmd: "/gm ", desc: "Hỏi riêng Quản Trò về luật chơi hoặc bối cảnh ngoài truyện mà không đẩy cảnh." },
+        { cmd: "(OOC: )", desc: "Góp ý ngoài truyện với Quản Trò (vd: (OOC: cho nhịp cung đấu chậm lại để dò xét từng phi tần))." }
       ];
 
       const CS_PART_1 = `(OOC: LỆNH CHUYỂN SINH — TỔNG KẾT TOÀN BỘ HỒ SƠ ĐỂ CHUYỂN PHÒNG CHAT MỚI)
@@ -1327,16 +1332,83 @@ Hãy DỪNG CÂU CHUYỆN NGAY TẠI ĐÂY.
 
 Hãy viết một bản HỒ SƠ CHUYỂN SINH thật đầy đủ, sắc nét và chính xác tuyệt đối theo đúng 10 MỤC dưới đây:
 
-I. MỐC THỜI GIAN, TRIỀU ĐẠI & VỊ TRÍ HIỆN TẠI (Số lượt, Niên hiệu Đại Chu, Mùa, Ngày, Canh giờ, Thời tiết, Vị trí)
-II. HỒ SƠ NHÂN VẬT NGƯỜI CHƠI & 5 TRỤC QUYỀN LỰC (Tên, Tôn hiệu, Tuổi đúng như khai báo/để trống, Tuyến Quyền Lực, Ngoại hình/Thương tích, Thể lực, Uy Quyền | Dân Tâm | Quân Lực | Ngân Khố | Ổn Định, Tín vật, Bí mật riêng)
-III. BIÊN NIÊN SỬ TRIỀU CHÍNH & HÀNH TRÌNH (Chia theo từng chặng rõ ràng)
-IV. SỔ HẬU CUNG / HẬU VIỆN (Từng Nam Phi & Nữ Phi: 4 chỉ số Sủng Ái/Tâm Ý/Dã Tâm/Quy Phục, vị trí, cung đấu, ký ức chung, ĐIỀU ĐÃ BIẾT và ĐIỀU TUYỆT ĐỐI CHƯA BIẾT)
-V. HỒ SƠ TRIỀU THẦN, ĐỒNG MINH & ĐỐI THỦ CHÍNH TRỊ (Kèm ranh giới ĐÃ BIẾT vs CHƯA BIẾT)
+====================================================================
+I. MỐC THỜI GIAN, TRIỀU ĐẠI & VỊ TRÍ HIỆN TẠI
+====================================================================
+- Số lượt hiện tại (Turn):
+- Niên hiệu Đại Chu, Mùa, Ngày thứ bao nhiêu & Canh giờ cụ thể:
+- Thời tiết, ánh sáng, mùi hương không gian hiện tại:
+- Vị trí chính xác: [Vùng lãnh thổ] > [Địa điểm cụ thể]
+
+====================================================================
+II. HỒ SƠ NHÂN VẬT NGƯỜI CHƠI & 5 TRỤC QUYỀN LỰC
+====================================================================
+- Tên & Tôn hiệu, Giới tính (Nữ), Tuổi (giữ nguyên đúng như đã khai báo hoặc để trống), Tuyến Quyền Lực & Chức vị hiện tại:
+- Ngoại hình hiện tại, y phục/phục sức đang mặc, dấu vết vật lý hoặc thương tích/độc tính đang chịu (nếu có):
+- Thể Lực (%), Khí huyết/Tình trạng sức khỏe, Cảnh giới Võ học / Sở trường:
+- 5 Trục Quyền Lực (0–100): Uy Quyền | Dân Tâm | Quân Lực | Ngân Khố | Ổn Định
+- Tín vật quyền lực, binh phù, mật thư, giải dược hoặc vật phẩm quan trọng đang nắm giữ:
+- Bí mật riêng của nhân vật người chơi (những điều chưa ai biết):
+
+====================================================================
+III. BIÊN NIÊN SỬ TRIỀU CHÍNH & HÀNH TRÌNH (THEO TRÌNH TỰ THỜI GIAN)
+====================================================================
+Chia hành trình từ lúc bắt đầu đến hiện tại thành từng CHẶNG rõ ràng (không nén 20–30 lượt thành 1 câu):
+- Các quyết sách lớn trên triều đường, chiến dịch biên ải, thương vụ Giang Nam hoặc biến cố cung đấu đã xảy ra.
+- Các lần thu nạp, tấn phong, thưởng phạt hoặc thanh trừng quan trọng.
+- Hậu quả lâu dài để lại lên triều cục và danh tiếng của nhân vật tôi.
+
+====================================================================
+IV. SỔ HẬU CUNG / HẬU VIỆN (TOÀN BỘ NAM PHI & NỮ PHI)
+====================================================================
+Liệt kê TỪNG phi tần / người đã thu nạp hoặc đang trong tuyến tình cảm/chinh phục. Với mỗi người, ghi đủ 8 ý:
+1. Tên, Danh hiệu/Phẩm vị hiện tại, Giới tính (Nam/Nữ), Phe phái/Gia tộc.
+2. 4 Chỉ Số hiện tại: Sủng Ái (0–100) · Tâm Ý (0–100) · Dã Tâm (0–100) · Quy Phục (0–100).
+3. Vị trí hiện tại, trạng thái sức khỏe/cảm xúc và lịch trình riêng.
+4. Quan hệ thực tế với các phi tần khác (liên minh, ghen ghét, nghi kỵ hay đã từng ra tay cung đấu).
+5. Ký ức chung quan trọng nhất (các lần mật đàm, thị tẩm R18, thưởng phạt, cứu mạng hay mâu thuẫn).
+6. ĐIỀU NGƯỜI NÀY ĐÃ BIẾT (kèm nguồn tiếp cận hợp lệ trong truyện).
+7. ĐIỀU NGƯỜI NÀY TUYỆT ĐỐI CHƯA BIẾT (bí mật của tôi, chuyện trong tẩm cung khác, âm mưu chưa lộ).
+8. Tình trạng bí mật cá nhân của họ (tôi đã khám phá được gì trong truyện và phần nào chưa lộ).
+
+====================================================================
+V. HỒ SƠ TRIỀU THẦN, ĐỒNG MINH & ĐỐI THỦ CHÍNH TRỊ
+====================================================================
+Liệt kê các nhân vật triều đình, tướng lĩnh, thương nhân, sát thủ và đối thủ đã tương tác hoặc đang tác động trực tiếp đến cục diện:
+- Tên, Phe phái, Vị trí hiện tại, Thái độ công khai vs Động cơ thật.
+- Những gì họ ĐÃ BIẾT và những gì họ TUYỆT ĐỐI CHƯA BIẾT về tôi và hậu cung.
+
+====================================================================
 VI. BẢN ĐỒ THẾ LỰC & TÌNH HÌNH 6 VÙNG ĐẠI CHU
+====================================================================
+- Trạng thái hiện tại của các thế lực lớn (Hoàng Thất, Thế Gia Cựu Triều, Quân Đội, Thương Hội Giang Nam, Phục Càn Hội, Thiết Lang Hãn Quốc).
+- Những biến động lâu dài tại 6 vùng lãnh thổ (biên ải, lương thảo, dân biến, đường dây mật báo).
+
+====================================================================
 VII. CÁC ÂM MƯU, CUNG ĐẤU & MỐI NGUY ĐANG TREO LƠ LỬNG
+====================================================================
+- Các kế hoạch ngắn hạn và dài hạn nhân vật tôi đang triển khai.
+- Các mối nguy sắp bùng phát (ám sát, hạ độc hậu cung, phản loạn, Bắc Địch tập kích, mật thư bị chặn...).
+
+====================================================================
 VIII. MẠNG LƯỚI TÌNH BÁO, VÕ HỌC, CỔ ĐỘC & TÀI NGUYÊN ĐẶC BIỆT
-IX. KHUNG HÌNH ĐÓNG BĂNG CỦA CẢNH HIỆN TẠI (Không gian, ai đang có mặt, trích nguyên 2–4 câu diễn biến cuối)
-X. GHI CHÚ VĂN PHONG, MỨC /nsfw, /dark, /length & THỎA THUẬN NGOÀI TRUYỆN`;
+====================================================================
+- Hệ thống ám vệ, nội gián đã cài cắm, công trình/chính sách đã ban hành, hoặc bí thuật/cổ độc đang tồn tại trong truyện.
+
+====================================================================
+IX. KHUNG HÌNH ĐÓNG BĂNG CỦA CẢNH HIỆN TẠI (ĐỂ NỐI MẠCH LIỀN LẠC)
+====================================================================
+Mô tả chính xác khoảnh khắc ngay trước khi tôi gửi lệnh chuyển sinh:
+- Bối cảnh vật lý chi tiết: không gian, ánh sáng nến/trời, mùi hương, vật dụng xung quanh.
+- Danh sách toàn bộ nhân vật đang có mặt ngay tại cảnh này: vị trí ngồi/đứng/quỳ, khoảng cách, y phục, biểu cảm.
+- Trích chính xác 2–4 câu hành động hoặc lời thoại CUỐI CÙNG vừa xảy ra ngay trước lúc dừng.
+
+====================================================================
+X. GHI CHÚ VĂN PHONG, MỨC ĐỘ & THỎA THUẬN NGOÀI TRUYỆN
+====================================================================
+- Mức /nsfw hiện tại (mặc định BẬT vừa / nhẹ / nặng / off) và mức /dark hiện tại.
+- Mức độ dài lượt truyện (/length 1|2|3) và gu văn phong người chơi ưa thích.
+- Mọi yêu cầu/điều chỉnh riêng khác người chơi từng nhắc trong phòng chat cũ.`;
 
       const CS_PART_2 = `(OOC: NẠP HỒ SƠ CHUYỂN SINH — TIẾP TỤC HÀNH TRÌNH TỪ PHÒNG CHAT CŨ)
 
@@ -1366,17 +1438,30 @@ Dưới đây là toàn bộ HỒ SƠ CHUYỂN SINH 10 mục từ phòng chat tr
         toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
       }
 
-      function copyText(text, label) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast(label || "Đã sao chép vào bộ nhớ tạm"));
-        } else {
-          const ta = document.createElement("textarea");
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
+      function fallbackCopy(text, label) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
           document.execCommand("copy");
-          document.body.removeChild(ta);
           showToast(label || "Đã sao chép vào bộ nhớ tạm");
+        } catch (err) {
+          showToast("Không thể tự động sao chép — vui lòng bôi đen copy thủ công");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function copyText(text, label) {
+        if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(label || "Đã sao chép vào bộ nhớ tạm"))
+            .catch(() => fallbackCopy(text, label));
+        } else {
+          fallbackCopy(text, label);
         }
       }
 
@@ -1398,6 +1483,7 @@ Dưới đây là toàn bộ HỒ SƠ CHUYỂN SINH 10 mục từ phòng chat tr
             <p style="font-size:0.88rem; margin-bottom:10px;"><strong>Khởi đầu:</strong> ${p.spot}</p>
             <div class="path-axes">${p.axes}</div>
             <div class="path-meta" style="margin-top:12px;">
+              <div><strong>Hậu cung mặc định:</strong> ${p.defaultHarem}</div>
               <div><strong>Điểm mạnh:</strong> ${p.strength}</div>
               <div><strong>Áp lực:</strong> ${p.pressure}</div>
             </div>
