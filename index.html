@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phượng Quyền Lục — Thiên Hạ Nhập Hoài | Cẩm Nang Người Chơi</title>
+  <meta name="description" content="Cẩm nang người chơi thế giới mở cổ trang nữ cường hậu cung Phượng Quyền Lục — Đại Chu Hoàng Triều." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F1E7;
+      --bg-alt: #EFE7D8;
+      --surface: #FFFDF8;
+      --surface-hover: #FAF4E8;
+      --ink: #1C1714;
+      --ink-muted: #5A4E47;
+      --border: #DDD2C0;
+      --border-strong: #C5B398;
+      --crimson: #8E1B1B;
+      --crimson-hover: #721414;
+      --crimson-soft: rgba(142, 27, 27, 0.09);
+      --gold: #8A6518;
+      --gold-bright: #C89B3C;
+      --gold-soft: rgba(200, 155, 60, 0.14);
+      --obsidian: #141010;
+      --obsidian-2: #1F1716;
+      --on-dark: #F5EFE6;
+      --on-dark-muted: #C2B4A5;
+      --shadow-sm: 0 2px 8px rgba(28, 23, 20, 0.06);
+      --shadow-md: 0 10px 30px rgba(28, 23, 20, 0.10);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --font-serif: 'Playfair Display', 'Cambria', 'Times New Roman', serif;
+      --font-sans: 'Be Vietnam Pro', 'Segoe UI', 'Roboto', sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+      --transition: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #120E0E;
+      --bg-alt: #191313;
+      --surface: #1E1716;
+      --surface-hover: #271E1D;
+      --ink: #F2EAE0;
+      --ink-muted: #B8A99A;
+      --border: #332725;
+      --border-strong: #4A3936;
+      --crimson: #D14343;
+      --crimson-hover: #E05858;
+      --crimson-soft: rgba(209, 67, 67, 0.16);
+      --gold: #D4A847;
+      --gold-bright: #E2BA60;
+      --gold-soft: rgba(212, 168, 71, 0.15);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.50);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    a { color: var(--crimson); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+
+    :focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(20, 16, 16, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(200, 155, 60, 0.25);
+      color: var(--on-dark);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--on-dark);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .brand:hover { text-decoration: none; color: var(--gold-bright); }
+    .brand-seal {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #9B1C1C, #6B1111);
+      border: 1px solid rgba(200, 155, 60, 0.65);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #F5E6C8;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      color: var(--on-dark-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      transition: color var(--transition), background var(--transition);
+    }
+    .nav-links a:hover {
+      color: var(--on-dark);
+      background: rgba(255, 255, 255, 0.07);
+      text-decoration: none;
+    }
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 12px;
+      min-height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(200, 155, 60, 0.45);
+      background: rgba(200, 155, 60, 0.12);
+      color: #F5E6C8;
+      font-size: 0.85rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .theme-btn:hover { background: rgba(200, 155, 60, 0.24); }
+
+    /* Imperial Hero */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(155, 28, 28, 0.34), transparent 55%),
+        radial-gradient(circle at 82% 28%, rgba(200, 155, 60, 0.18), transparent 50%),
+        linear-gradient(160deg, #141010 0%, #1E1413 55%, #120D0D 100%);
+      color: var(--on-dark);
+      padding: 72px 0 64px;
+      border-bottom: 2px solid rgba(200, 155, 60, 0.45);
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      padding: 6px 12px;
+      border: 1px solid rgba(200, 155, 60, 0.4);
+      border-radius: 999px;
+      background: rgba(200, 155, 60, 0.08);
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+      line-height: 1.15;
+      margin: 0 0 14px;
+      color: #FFF9EE;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--on-dark-muted);
+      max-width: 60ch;
+      margin: 0 0 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #9B1C1C, #7A1414);
+      color: #FFF9EE;
+      border-color: rgba(200, 155, 60, 0.55);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #B22222, #8E1B1B); text-decoration: none; }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: #F5EFE6;
+      border-color: rgba(200, 155, 60, 0.35);
+    }
+    .btn-ghost:hover { background: rgba(200, 155, 60, 0.16); text-decoration: none; }
+    .btn-outline {
+      background: transparent;
+      color: var(--crimson);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover { background: var(--crimson-soft); border-color: var(--crimson); text-decoration: none; }
+
+    .hero-panel {
+      background: rgba(255, 253, 248, 0.04);
+      border: 1px solid rgba(200, 155, 60, 0.32);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      backdrop-filter: blur(6px);
+    }
+    .hero-panel-title {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--gold-bright);
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .hero-stat {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hero-stat strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: #FFF9EE;
+      line-height: 1.2;
+    }
+    .hero-stat span {
+      font-size: 0.82rem;
+      color: var(--on-dark-muted);
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    section.alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head {
+      margin-bottom: 32px;
+      max-width: 72ch;
+    }
+    .section-kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+    .section-head h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
+      line-height: 1.2;
+      margin: 0 0 10px;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--ink-muted);
+    }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+    .card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      margin: 0 0 8px;
+      line-height: 1.3;
+    }
+    .card p { margin: 0; color: var(--ink-muted); font-size: 0.94rem; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      color: var(--ink);
+    }
+    .badge-crimson {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border-color: rgba(142, 27, 27, 0.28);
+    }
+    .badge-gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: rgba(200, 155, 60, 0.35);
+    }
+
+    /* Path Cards */
+    .path-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .path-meta {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      padding: 10px 12px;
+      background: var(--bg-alt);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--crimson);
+    }
+    .path-meta div + div { margin-top: 4px; }
+    .path-axes {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Filter Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+    .pill:hover { border-color: var(--crimson); color: var(--crimson); }
+    .pill.active {
+      background: var(--crimson);
+      color: #FFF9EE;
+      border-color: var(--crimson);
+    }
+    .toolbar-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 240px;
+    }
+    .input, .select, .textarea {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      min-height: 42px;
+      font-size: 0.92rem;
+      transition: border-color var(--transition);
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--crimson);
+    }
+
+    /* Character Cards */
+    .char-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .char-card:hover { transform: translateY(-2px); border-color: var(--crimson); }
+    .char-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .char-title {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      margin: 0;
+      color: var(--ink);
+    }
+    .char-role {
+      font-size: 0.84rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .mini-bars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 12px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .bar-row { font-size: 0.78rem; }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+    .bar-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-alt);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--crimson);
+    }
+    .bar-fill.gold { background: var(--gold-bright); }
+
+    /* Command Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      background: var(--bg-alt);
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+    tr:last-child td { border-bottom: none; }
+    .cmd-code {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .copy-mini {
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .copy-mini:hover { border-color: var(--crimson); color: var(--crimson); }
+
+    /* Builder & Tabs */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .field .hint {
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+    .field .input, .field .select, .field .textarea { width: 100%; }
+    .textarea { min-height: 76px; resize: vertical; }
+
+    .preview-box {
+      background: var(--obsidian);
+      color: #F3ECE2;
+      border: 1px solid rgba(200, 155, 60, 0.4);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      position: sticky;
+      top: 84px;
+    }
+    .preview-box pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      line-height: 1.6;
+      max-height: 460px;
+      overflow-y: auto;
+      padding: 14px;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .preview-head h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      color: var(--gold-bright);
+      font-size: 1.1rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(14, 10, 10, 0.74);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 28px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover { border-color: var(--crimson); color: var(--crimson); }
+    .modal-section { margin-top: 16px; }
+    .modal-section h4 {
+      margin: 0 0 6px;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--crimson);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 120;
+      background: var(--obsidian);
+      color: #FFF9EE;
+      border: 1px solid var(--gold-bright);
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-md);
+      font-size: 0.9rem;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity var(--transition), transform var(--transition);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      background: var(--obsidian);
+      color: var(--on-dark-muted);
+      border-top: 2px solid rgba(200, 155, 60, 0.35);
+      padding: 36px 0;
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .builder-grid, .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .preview-box { position: static; }
+    }
+    @media (max-width: 680px) {
+      .grid-2, .grid-3, .grid-4, .builder-grid { grid-template-columns: 1fr; }
+      .topbar-inner { flex-wrap: wrap; padding: 10px 0; }
+      .nav-links { order: 3; width: 100%; padding-bottom: 4px; }
+      .hero { padding: 48px 0 44px; }
+      section { padding: 44px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-seal" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8L12 2Z"/></svg>
+        </span>
+        <span>Phượng Quyền Lục</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#the-gioi">Thế Giới</a>
+        <a href="#tuyen-quyen-luc">Tuyến Quyền Lực</a>
+        <a href="#nhan-vat">Hậu Cung & Triều Cục</a>
+        <a href="#co-che">Cơ Chế & Lệnh</a>
+        <a href="#tao-ho-so">Tạo Hồ Sơ</a>
+        <a href="#chuyen-sinh">Chuyển Sinh</a>
+      </nav>
+
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Chuyển chế độ sáng tối">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span id="themeLabel">Cung Đình Đêm</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 20h20M4 16l2-10 6 5 6-5 2 10H4z"/></svg>
+            <span>Đại Chu Hoàng Triều · Thế Giới Mở Nữ Cường</span>
+          </div>
+          <h1>Phượng Quyền Lục<br/>Thiên Hạ Nhập Hoài</h1>
+          <p class="hero-sub">
+            Cổ trang phương Đông pha huyền huyễn nhẹ. Bạn hóa thân thành nữ nhân nắm đại quyền giữa vương triều Nữ Quyền Thượng Tôn đầy sóng ngầm — xoay chuyển triều cục, chinh phục sa trường và xây dựng Hậu Cung Nam Phi lẫn Nữ Phi của riêng mình.
+          </p>
+          <div class="hero-actions">
+            <a href="#tao-ho-so" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <span>Tạo Hồ Sơ Nhập Vai</span>
+            </a>
+            <a href="#nhan-vat" class="btn btn-ghost">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Khám Phá 16 Nhân Vật</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Thông số thế giới">
+          <h2 class="hero-panel-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>
+            <span>Diện Mạo Thế Giới</span>
+          </h2>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>4 Tuyến</strong>
+              <span>Nữ Đế · Đại Tướng · Nhiếp Chính · Thừa Tướng</span>
+            </div>
+            <div class="hero-stat">
+              <strong>12 Phi Tần</strong>
+              <span>6 Nam Phi · 6 Nữ Phi (Cung đấu thật)</span>
+            </div>
+            <div class="hero-stat">
+              <strong>6 Vùng Đất</strong>
+              <span>Kinh Thành · Biên Ải · Giang Nam · Nam Cương · Tây Vực · U Minh</span>
+            </div>
+            <div class="hero-stat">
+              <strong>R18 Mặc Định</strong>
+              <span>Nhục cảm quyền lực 4 trục · Tùy chỉnh linh hoạt</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="the-gioi">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Bối Cảnh Thế Giới</div>
+          <h2>Đại Chu Hoàng Triều & Sáu Vùng Lãnh Thổ</h2>
+          <p>Ba trăm năm dưới Phượng Luật: nữ tử kế thừa gia tộc, cầm binh phù, ngồi ngôi cửu ngũ và lập hậu cung. Nhưng phía sau lớp ngói lưu ly là Phục Càn Hội nuôi mộng khôi phục nam quyền và kỵ binh Thiết Lang rình rập ngoài Nhạn Môn Quan.</p>
+        </div>
+
+        <div class="grid-3" id="regionsGrid"></div>
+
+        <div class="grid-3" style="margin-top: 24px;">
+          <article class="card">
+            <span class="badge badge-crimson">Huyền Huyễn Nhẹ · Võ Học</span>
+            <h3 style="margin-top:10px;">Tứ Trọng Cảnh Giới</h3>
+            <p>Phàm Nhân → Nhất Lưu Cao Thủ → Tông Sư → Đại Tông Sư. Cao thủ nội công có thể địch mười, nhưng vẫn gục ngã trước quân trận, cung nỏ nặng hay chén rượu độc.</p>
+          </article>
+          <article class="card">
+            <span class="badge badge-gold">Huyền Huyễn Nhẹ · Nam Cương</span>
+            <h3 style="margin-top:10px;">Cổ Độc & Hương Dược</h3>
+            <p>Mị hương, giải dược, Độc Vô Ảnh và Đồng Tâm Cổ. Mỗi thủ đoạn đều lưu dấu vết mạch tượng và mang cái giá phản phệ cho chính kẻ ra tay.</p>
+          </article>
+          <article class="card">
+            <span class="badge">Huyền Huyễn Nhẹ · Khâm Thiên Giám</span>
+            <h3 style="margin-top:10px;">Mật Thuật & Kỳ Môn</h3>
+            <p>Chiêm tinh quan tướng, bày trận bảo vệ mật thất và nhìn thấu sát khí — nhưng không thể đọc suy nghĩ người khác và luôn bào mòn thọ nguyên.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tuyen-quyen-luc" class="alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Khởi Điểm Tự Do</div>
+          <h2>Bốn Tuyến Quyền Lực Khởi Điểm</h2>
+          <p>Bạn có thể chọn 1 trong 4 vị thế quyền lực dưới đây (hoặc tự sáng tạo chức vị riêng). Hậu cung ban đầu, tôn xưng và áp lực triều cục sẽ tự động đồng bộ theo lựa chọn của bạn.</p>
+        </div>
+        <div class="grid-2" id="pathsGrid"></div>
+      </div>
+    </section>
+
+    <section id="nhan-vat">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Phượng Các & Triều Đường</div>
+          <h2>Thư Viện 12 Nhân Vật Hậu Cung & 4 Đối Thủ Triều Cục</h2>
+          <p>Tỷ lệ cân bằng 6 Nam Phi – 6 Nữ Phi trải khắp 6 vùng đất. Mọi hồ sơ tại đây chỉ hiển thị thông tin công khai để bảo toàn bất ngờ khi bạn tự mình khám phá bí mật thật sự của họ trong truyện.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-pills" role="tablist" aria-label="Lọc nhóm nhân vật">
+            <button type="button" class="pill active" data-filter="all">Tất cả (16)</button>
+            <button type="button" class="pill" data-filter="Nam">Nam Phi (6)</button>
+            <button type="button" class="pill" data-filter="Nữ">Nữ Phi (6)</button>
+            <button type="button" class="pill" data-filter="Rival">Triều Cục (4)</button>
+          </div>
+          <div class="toolbar-inputs">
+            <select id="regionFilter" class="select" aria-label="Lọc theo vùng lãnh thổ">
+              <option value="all">Mọi vùng lãnh thổ</option>
+              <option value="Kinh Thành">Thiên Phượng Kinh Thành</option>
+              <option value="Bắc Cương">Bắc Cương / Thảo Nguyên</option>
+              <option value="Giang Nam">Giang Nam Tô Hàng</option>
+              <option value="Nam Cương">Nam Cương Vụ Lâm</option>
+              <option value="Tây Vực">Tây Vực Hoàng Sa</option>
+              <option value="U Minh">U Minh Cốc</option>
+            </select>
+            <input type="search" id="searchInput" class="input" placeholder="Tìm tên, phe phái, khí chất..." aria-label="Tìm nhân vật" />
+          </div>
+        </div>
+
+        <div class="grid-3" id="charGrid"></div>
+      </div>
+    </section>
+
+    <section id="co-che" class="alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Luật Chơi & Bảng Lệnh</div>
+          <h2>Bán-RPG Chiến Lược, Cung Đấu & Chế Độ R18</h2>
+          <p>Không tung xúc xắc nặng toán học. Mọi quyết sách triều đường và tương tác hậu cung đều phản ánh minh bạch qua 5 Trục Quyền Lực và 4 Chỉ Số Phi Tần.</p>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 28px;">
+          <article class="card">
+            <span class="badge badge-crimson">5 Trục Quyền Lực (0–100)</span>
+            <h3 style="margin-top:10px;">Vận Mệnh Thế Lực</h3>
+            <p><strong>Uy Quyền · Dân Tâm · Quân Lực · Ngân Khố · Ổn Định.</strong> Mỗi chỉ số tụt dưới ngưỡng nguy hiểm sẽ kéo theo biến cố thật: đại thần lộng quyền, dân biến, nợ lương hay biên ải thất thủ.</p>
+          </article>
+          <article class="card">
+            <span class="badge badge-gold">4 Chỉ Số Hậu Cung (0–100)</span>
+            <h3 style="margin-top:10px;">Sủng Ái Không Phải Tâm Ý</h3>
+            <p><strong>Sủng Ái · Tâm Ý · Dã Tâm · Quy Phục.</strong> Một phi tần Sủng Ái 80 nhưng Tâm Ý 20 và Dã Tâm 75 hoàn toàn có thể cười nói trên giường nhưng âm thầm nối giáo cho gia tộc.</p>
+          </article>
+          <article class="card">
+            <span class="badge badge-crimson">NSFW Mặc Định BẬT (Mức Vừa · R18)</span>
+            <h3 style="margin-top:10px;">Nhục Cảm Gắn Quyền Lực</h3>
+            <p>Giữ nguyên tính cách nhân vật, không cắt cảnh qua loa, kết hợp giác quan cổ phong và mưu đồ phòng the. Bạn có thể đổi mức <code class="cmd-code">/nsfw nhẹ|vừa|nặng|off|on</code> bất cứ lúc nào.</p>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Lệnh</th>
+                <th>Chức năng trong phiên chơi</th>
+                <th style="width:110px;">Sao chép</th>
+              </tr>
+            </thead>
+            <tbody id="commandsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tao-ho-so">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Bắt Đầu Nhập Vai</div>
+          <h2>Trình Tạo Hồ Sơ Nhân Vật</h2>
+          <p>Điền nhanh các thông tin bạn muốn rồi nhấn <strong>Sao chép Hồ Sơ</strong> để dán làm tin nhắn đầu tiên. Phần <strong>Tuổi</strong> hoàn toàn tự do theo ý bạn (có thể bỏ trống).</p>
+        </div>
+
+        <div class="builder-grid">
+          <form class="card" id="profileForm" onsubmit="return false;">
+            <div class="field">
+              <label for="fName">Tên & Tôn hiệu</label>
+              <input id="fName" class="input" type="text" placeholder="Ví dụ: Chu Chiêu Hoa — Phượng Hoàng Đế / Tiêu Tướng Quân..." />
+            </div>
+            <div class="grid-2" style="gap: 12px;">
+              <div class="field">
+                <label for="fPath">Tuyến Quyền Lực khởi điểm</label>
+                <select id="fPath" class="select">
+                  <option value="Tân Nữ Đế (Thiên Tử Đại Chu)">Tân Nữ Đế (Thiên Tử Đại Chu)</option>
+                  <option value="Trấn Quốc Đại Tướng Quân">Trấn Quốc Đại Tướng Quân</option>
+                  <option value="Nữ Nhiếp Chính Vương">Nữ Nhiếp Chính Vương</option>
+                  <option value="Đệ Nhất Nữ Thừa Tướng">Đệ Nhất Nữ Thừa Tướng</option>
+                  <option value="Tự chọn chức vị cao khác">Tự chọn chức vị cao khác</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fAge">Tuổi <span class="hint">(tự do hoặc để trống)</span></label>
+                <input id="fAge" class="input" type="text" placeholder="Để trống nếu không muốn ghi" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="fAppearance">Ngoại hình & Khí chất</label>
+              <input id="fAppearance" class="input" type="text" placeholder="Ví dụ: Phượng bào đen thêu kim tuyến, ánh mắt sắc lạnh, ấn chu sa..." />
+            </div>
+            <div class="field">
+              <label for="fPersonality">Tính cách & Phong cách cầm quyền</label>
+              <input id="fPersonality" class="input" type="text" placeholder="Ví dụ: Quả đoán tàn nhẫn với địch, sâu kín khó lường..." />
+            </div>
+            <div class="field">
+              <label for="fSkill">Sở trường (Mưu lược / Võ học / Y độc / Chính sự)</label>
+              <input id="fSkill" class="input" type="text" placeholder="Ví dụ: Mưu lược triều chính, kiếm pháp Nhất Lưu..." />
+            </div>
+            <div class="field">
+              <label for="fHarem">Thiết lập Hậu Cung / Hậu Viện ban đầu</label>
+              <select id="fHarem" class="select">
+                <option value="Dùng mặc định theo Tuyến Quyền Lực đã chọn">Dùng mặc định theo Tuyến Quyền Lực đã chọn</option>
+                <option value="Bắt đầu trống — tự tay chinh phục và thu nạp từ đầu">Bắt đầu trống — tự tay chinh phục và thu nạp từ đầu</option>
+                <option value="Tự chọn sẵn vài Nam Phi & Nữ Phi theo ý muốn (sẽ ghi chú thêm)">Tự chọn sẵn vài Nam Phi & Nữ Phi theo ý muốn</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fBackstory">Quá khứ ngắn (Backstory)</label>
+              <textarea id="fBackstory" class="textarea" placeholder="Con đường bạn bước lên đỉnh cao quyền lực..."></textarea>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="fSecret">Bí mật riêng <span class="hint">(tùy chọn — các nhân vật trong truyện sẽ không tự biết)</span></label>
+              <textarea id="fSecret" class="textarea" placeholder="Điểm yếu giấu kín, mục tiêu thật hoặc quân bài tẩy..."></textarea>
+            </div>
+          </form>
+
+          <div class="preview-box">
+            <div class="preview-head">
+              <h3>Bản Xem Trước Hồ Sơ</h3>
+              <button type="button" class="btn btn-primary" id="copyProfileBtn" style="min-height:38px; padding:6px 14px; font-size:0.86rem;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Sao chép Hồ Sơ</span>
+              </button>
+            </div>
+            <pre id="profilePreview"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="chuyen-sinh" class="alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Lưu Trữ Hành Trình Dài</div>
+          <h2>Bộ Lệnh Chuyển Sinh Sang Phòng Chat Mới</h2>
+          <p>Khi hành trình đã kéo dài 50–100+ lượt, dùng Phần 1 ở cuối phòng chat cũ để xuất trọn vẹn 10 mục trạng thái, rồi dán kèm Phần 2 vào phòng chat mới để chơi tiếp liền mạch không rơi rớt chi tiết nào.</p>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="pill active" data-tab="cs1">Phần 1: Xuất Hồ Sơ (Phòng Chat Cũ)</button>
+          <button type="button" class="pill" data-tab="cs2">Phần 2: Nạp Hồ Sơ (Phòng Chat Mới)</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-cs1">
+          <div class="preview-box" style="position:static;">
+            <div class="preview-head">
+              <h3>Dán vào cuối phòng chat cũ</h3>
+              <button type="button" class="btn btn-primary" data-copy-target="cs1Text" style="min-height:38px; padding:6px 14px; font-size:0.86rem;">Sao chép Phần 1</button>
+            </div>
+            <pre id="cs1Text"></pre>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-cs2">
+          <div class="preview-box" style="position:static;">
+            <div class="preview-head">
+              <h3>Dán vào đầu phòng chat mới</h3>
+              <button type="button" class="btn btn-primary" data-copy-target="cs2Text" style="min-height:38px; padding:6px 14px; font-size:0.86rem;">Sao chép Phần 2</button>
+            </div>
+            <pre id="cs2Text"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#FFF9EE; font-family:var(--font-serif); font-size:1.05rem;">Phượng Quyền Lục — Thiên Hạ Nhập Hoài</strong>
+        <div>Cẩm nang dành cho người chơi · Thế giới mở cổ trang nữ cường Đại Chu</div>
+      </div>
+      <div>Toàn bộ dữ liệu công khai được tích hợp gọn trong 1 trang duy nhất.</div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="charModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Đóng hộp thoại">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const REGIONS = [
+        {
+          name: "1. Thiên Phượng Kinh Thành",
+          tag: "Hoàng Thành & Chu Tước Nhai",
+          desc: "Trung tâm quyền lực tối cao với Phượng Nghi Điện, Phượng Các Hậu Cung, Lục Bộ, Khâm Thiên Giám và khu phong hoa Bách Hoa Lâu. Lễ nghi tinh tế nhưng từng chén trà đều có thể giấu sát cơ."
+        },
+        {
+          name: "2. Bắc Cương Nhạn Môn Quan",
+          tag: "Tiền Tuyến Biên Ải",
+          desc: "Thành lũy đá đen chắn gió cát thảo nguyên, nơi Trấn Bắc Quân đối đầu Thiết Lang Hãn Quốc. Trọng thực lực và kỷ luật máu, luôn chịu áp lực gián điệp và đường lương thảo."
+        },
+        {
+          name: "3. Giang Nam Tô Hàng Thủy Trấn",
+          tag: "Kinh Tài & Thương Hội",
+          desc: "Kênh đào sương khói, thuyền hoa, kho muối và tổng đà các đại thương hội nuôi sống một nửa quốc khố Đại Chu. Sau vẻ phong nhã là bàn tay thao túng giá lương thảo."
+        },
+        {
+          name: "4. Nam Cương Vụ Lâm & Cổ Trại",
+          tag: "Dược Cốc & Cổ Độc",
+          desc: "Rừng sâu chướng khí của các bộ tộc cổ sư nắm giữ bí thuật dưỡng cổ, mị hương và giải độc — thứ vũ khí vô hình nhưng chết người chốn hậu cung."
+        },
+        {
+          name: "5. Tây Vực Hoàng Sa Cổ Đạo",
+          tag: "Thương Lộ & Kỵ Mã",
+          desc: "Sa mạc vàng, ốc đảo tơ lụa và các bộ lạc kỵ mã tự do nắm nguồn chiến mã tinh nhuệ. Nơi đây không cúi đầu trước sắc chỉ suông — chỉ kính phục kẻ đủ mạnh."
+        },
+        {
+          name: "6. U Minh Cốc & Giang Hồ Ám Đạo",
+          tag: "Chợ Đen & Sát Thủ",
+          desc: "Hẻm núi mù sương nằm ngoài luật pháp triều đình: sào huyệt sát thủ Ly Hồn Cốc, chợ đen tình báo và nơi ẩn náu của mạng lưới Phục Càn Hội."
+        }
+      ];
+
+      const PATHS = [
+        {
+          id: "Tân Nữ Đế (Thiên Tử Đại Chu)",
+          title: "1. Tân Nữ Đế (Thiên Tử Đại Chu)",
+          address: "Bệ Hạ / Trẫm",
+          spot: "Hoàng Thành · Phượng Nghi Điện",
+          axes: "Uy Quyền 62 · Dân Tâm 60 · Quân Lực 58 · Ngân Khố 50 · Ổn Định 52",
+          strength: "Nắm Ngọc Tỷ, quyền phế lập quan lại và đặc quyền tuyển tú toàn thiên hạ.",
+          pressure: "Phe cựu tộc đang thăm dò uy quyền; quốc khố hao hụt vì biên ải Bắc Cương."
+        },
+        {
+          id: "Trấn Quốc Đại Tướng Quân",
+          title: "2. Trấn Quốc Đại Tướng Quân",
+          address: "Tướng Quân / Bản Soái",
+          spot: "Bắc Cương Nhạn Môn Quan · Soái Phủ",
+          axes: "Uy Quyền 70 · Dân Tâm 68 · Quân Lực 82 · Ngân Khố 48 · Ổn Định 50",
+          strength: "Cầm nửa binh phù Đại Chu, sĩ khí quân đội cực cao, được đặc chỉ lập Hậu Viện.",
+          pressure: "Công cao chấn chủ, triều đình luôn tìm cớ tước binh quyền và chèn ép quân lương."
+        },
+        {
+          id: "Nữ Nhiếp Chính Vương",
+          title: "3. Nữ Nhiếp Chính Vương",
+          address: "Điện Hạ / Bản Vương",
+          spot: "Thiên Phượng Kinh Thành · Nhiếp Chính Vương Phủ",
+          axes: "Uy Quyền 74 · Dân Tâm 52 · Quân Lực 66 · Ngân Khố 65 · Ổn Định 54",
+          strength: "Nắm thực quyền giám quốc, mạng lưới tình báo sâu rộng, ít bị trói tay bởi lễ giáo.",
+          pressure: "Bị phái thanh lưu công kích là chuyên quyền; hoàng thất và Phục Càn Hội dòm ngó."
+        },
+        {
+          id: "Đệ Nhất Nữ Thừa Tướng",
+          title: "4. Đệ Nhất Nữ Thừa Tướng",
+          address: "Thừa Tướng / Đại Nhân",
+          spot: "Thiên Phượng Kinh Thành · Thanh Phong Các",
+          axes: "Uy Quyền 66 · Dân Tâm 64 · Quân Lực 45 · Ngân Khố 78 · Ổn Định 62",
+          strength: "Đứng đầu bách quan văn thần, nắm thuế khóa, khoa cử và mạch máu thương hội.",
+          pressure: "Thiếu binh quyền trực tiếp; dễ trở thành mục tiêu thanh trừng của phe đối lập."
+        }
+      ];
+
+      // Public player-facing profiles only (zero OOC GM secrets!)
+      const CHARACTERS = [
+        {
+          name: "Thẩm Thanh Huyền",
+          title: "Thẩm Quý Quân · Đích Thứ Tử Thế Gia",
+          group: "Nam",
+          region: "Kinh Thành",
+          faction: "Thế Gia Kinh Thành",
+          look: "Dáng người thanh mảnh cao ráo, trường bào nguyệt bạch thêu trúc xanh, mắt phượng dịu dàng khiêm nhường, hương bạch đàn nhạt.",
+          persona: "Hình mẫu chuẩn mực của Nam Đức trên bề mặt — điềm đạm, giỏi cầm kỳ và quản lý sổ sách hậu cung. Thực chất tâm cơ sâu như biển, khéo dùng sự dịu dàng dẫn dắt cục diện.",
+          dynamic: "Phục vụ khéo léo, giọng thì thầm trầm ấm dễ khiến chủ nhân thả lỏng nhưng hay tranh thủ thử dò triều chính; rất giữ thể diện trước mặt phi tần khác.",
+          stats: { sung_ai: 60, tam_y: 30, da_tam: 72, quy_phuc: 65 }
+        },
+        {
+          name: "Tiêu Lẫm",
+          title: "Trấn Bắc Thiếu Tướng",
+          group: "Nam",
+          region: "Bắc Cương",
+          faction: "Quân Đội Biên Ải",
+          look: "Cao lớn vạm vỡ, da rám nắng biên ải, vết sẹo kiếm kéo từ xương quai xanh xuống ngực, ánh mắt sắc như ưng, mùi sắt giáp.",
+          persona: "Cảnh giới Nhất Lưu Cao Thủ. Cương liệt, trọng danh dự quân nhân, bị đẩy vào thế phải làm con tin/hầu cận giữ binh quyền cho Tiêu gia. Cực kỳ khó khuất phục bằng lời ngọt.",
+          dynamic: "Gồng mình giữ sĩ diện khi bị chạm vào hoặc ra lệnh; chỉ thật sự phục kẻ dám đứng ngang hàng trên sa trường và áp đảo bằng uy quyền thật.",
+          stats: { sung_ai: 35, tam_y: 25, da_tam: 50, quy_phuc: 25 }
+        },
+        {
+          name: "Mộ Dung Tuyết",
+          title: "Tuyết Công Tử · Ám Chủ Bách Hoa Lâu",
+          group: "Nam",
+          region: "Kinh Thành",
+          faction: "Mạng Lưới Tình Báo Phong Hoa",
+          look: "Mỹ mạo diễm lệ, tóc đen dài cài trâm ngọc đỏ, áo lụa đỏ sẫm cổ mở hờ, nốt ruồi lệ nơi khóe mắt, vương hương hải đường pha xạ hương.",
+          persona: "Đệ nhất cầm sư kinh thành nắm mạng lưới tin tức ngầm Chu Tước Nhai. Lả lơi, tinh quái, nói mười câu bảy phần thật giả lẫn lộn.",
+          dynamic: "Bậc thầy câu dẫn và điều khiển nhịp điệu bằng ánh mắt, ngón tay lạnh và hương trầm — nhưng sẽ dao động mạnh nếu bị nhìn thấu lớp mặt nạ.",
+          stats: { sung_ai: 55, tam_y: 20, da_tam: 68, quy_phuc: 50 }
+        },
+        {
+          name: "A Sử Na Trác",
+          title: "Thiết Lang Vương Tử (Tù Binh)",
+          group: "Nam",
+          region: "Bắc Cương",
+          faction: "Thiết Lang Hãn Quốc",
+          look: "Cao gần chín thước, tóc tết bím thảo nguyên, mắt xám hổ phách hoang dã, vai ngực săn chắc đầy vết xước cũ, cổ tay mang vòng xích bạc mỏng.",
+          persona: "Cảnh giới Nhất Lưu đỉnh phong. Sinh ra trong xã hội trọng nam Bắc Địch, khinh miệt nữ chế Đại Chu; bị bắt làm chiến lợi phẩm dâng vào hậu cung — kiêu ngạo như sói hoang.",
+          dynamic: "Mâu thuẫn chinh phục dữ dội: ban đầu kháng cự quyết liệt vì sĩ diện, nhưng bản tính thảo nguyên tôn thờ kẻ mạnh sẽ bùng cháy nếu bị bạn khuất phục hoàn toàn.",
+          stats: { sung_ai: 20, tam_y: 10, da_tam: 80, quy_phuc: 15 }
+        },
+        {
+          name: "Bạch Chỉ Hàn",
+          title: "Nam Cương Y Sư & Truyền Nhân Cổ Tộc",
+          group: "Nam",
+          region: "Nam Cương",
+          faction: "Nam Cương Cổ Tộc",
+          look: "Da trắng lạnh như tuyết, mắt dài tĩnh lặng, áo lam sẫm thêu hoa văn bạc, chuỗi bạc cổ kêu khẽ theo bước chân, hương thảo dược đắng.",
+          persona: "Trầm mặc, ít biểu cảm, tinh thông y thuật giải độc và cổ trùng Nam Cương. Vào triều theo giao kèo bảo vệ bộ tộc khỏi sự chèn ép biên giới.",
+          dynamic: "Lạnh ngoài nóng trong, am hiểu từng huyệt đạo và điểm nhạy cảm; mang sự chăm sóc tỉ mỉ đầy ám ảnh gắn với dược hương ấm.",
+          stats: { sung_ai: 30, tam_y: 35, da_tam: 45, quy_phuc: 55 }
+        },
+        {
+          name: "Tạ Vô Cữu",
+          title: "Cẩm Y Ám Vệ Thủ Lĩnh",
+          group: "Nam",
+          region: "Kinh Thành",
+          faction: "Ám Vệ Trực Thuộc",
+          look: "Hắc y bó gọn tôn dáng cao rắn rỏi, tóc buộc cao bằng dây da đen, mặt lạnh góc cạnh, mu bàn tay chai sạn và vết sẹo cũ vì đỡ tên thay chủ.",
+          persona: "Cảnh giới Tông Sư sơ kỳ. Trung thành tuyệt đối với riêng bạn, sẵn sàng làm mọi việc bẩn tay trong bóng tối. Ghen tuông nặng nhưng tự đè nén vì thân phận.",
+          dynamic: "Trung khuyển kìm nén, luôn quỳ gối chờ lệnh; khi được cho phép vượt rào sẽ bộc lộ sự khát khao run rẩy và chấp niệm sâu nặng.",
+          stats: { sung_ai: 45, tam_y: 82, da_tam: 20, quy_phuc: 92 }
+        },
+        {
+          name: "Lục Chiêu Dương",
+          title: "Nữ Đô Đốc Cấm Vệ Quân",
+          group: "Nữ",
+          region: "Kinh Thành",
+          faction: "Cấm Vệ Quân",
+          look: "Ánh mắt sáng sắc như sao, tóc búi cao cài trâm bạc, giáp nhẹ đỏ đen tôn dáng anh tư, mùi gió sớm và dầu lau thương.",
+          persona: "Cảnh giới Nhất Lưu đỉnh phong. Chính trực, thẳng thắn, giỏi thương pháp; tôn kính bạn nhưng giằng xé giữa lễ nghi quân thần và tình cảm riêng.",
+          dynamic: "Ngoài triều nghiêm cẩn không kẽ hở, nhưng sau màn trướng lại dễ bối rối trước sự chủ động của bạn — mạnh mẽ mà mềm lòng.",
+          stats: { sung_ai: 45, tam_y: 70, da_tam: 25, quy_phuc: 78 }
+        },
+        {
+          name: "Tô Vãn Ngưng",
+          title: "Giang Nam Đệ Nhất Nữ Thương Hội Chủ",
+          group: "Nữ",
+          region: "Giang Nam",
+          faction: "Thương Hội Tô Gia",
+          look: "Mặn mà kiều diễm, lụa tím khói thêu chỉ vàng, tay cầm quạt tròn thủy mặc, giọng Giang Nam mềm ngọt nhưng ánh mắt tỉnh táo.",
+          persona: "Nắm 40% đường muối và lương thảo Đại Chu. Coi quyền lực và tình ái là thương vụ dài hạn — sẵn sàng rót bạc cứu ngân khố đổi lấy vị thế xứng đáng.",
+          dynamic: "Lãng mạn, chủ động và tinh tế; thích không gian xa hoa và vừa thân mật vừa mặc cả lợi ích bằng giọng nỉ non sát tai.",
+          stats: { sung_ai: 50, tam_y: 35, da_tam: 75, quy_phuc: 40 }
+        },
+        {
+          name: "Diệp Khuynh Thành",
+          title: "Thánh Nữ Sát Thủ Ly Hồn Cốc",
+          group: "Nữ",
+          region: "U Minh",
+          faction: "Ly Hồn Cốc",
+          look: "Gương mặt lạnh diễm tuyệt trần, y phục đen viền đỏ máu, thân pháp nhẹ như khói, luôn giấu đoản kiếm mảnh bên đùi.",
+          persona: "Cảnh giới Tông Sư sơ kỳ. Lạnh lùng, thực dụng, từng nhận khế ước ám sát; không tin vào lời hứa suông — chỉ tôn trọng kẻ mạnh hơn và giữ lời.",
+          dynamic: "Nguy hiểm như lưỡi dao kề cổ: ranh giới giữa giao đấu và đụng chạm cực mong manh; mê mẩn cảm giác bị nữ nhân mạnh hơn áp chế.",
+          stats: { sung_ai: 25, tam_y: 15, da_tam: 60, quy_phuc: 20 }
+        },
+        {
+          name: "Cố Thanh Lan",
+          title: "Nữ Trạng Nguyên · Hàn Lâm Học Sĩ",
+          group: "Nữ",
+          region: "Kinh Thành",
+          faction: "Phái Thanh Lưu Văn Thần",
+          look: "Thanh tú trang nhã, quan bào xanh ngọc chỉnh tề, tóc cài trâm gỗ mộc, ánh mắt trong trẻo cứng cỏi, vương mùi mực tàu.",
+          persona: "Đại diện giới sĩ tử thanh lưu, dám dâng sớ can gián thẳng mặt khi thấy bạn chuyên quyền hay say mê hậu cung; cứng đầu nhưng giàu lý tưởng cải cách.",
+          dynamic: "Tương phản sắc nét giữa vẻ ngoài cấm dục giữ lễ và sự run rẩy mất hết ngôn từ khi phòng tuyến lý trí bị bạn chủ động phá vỡ.",
+          stats: { sung_ai: 20, tam_y: 30, da_tam: 40, quy_phuc: 30 }
+        },
+        {
+          name: "Hách Liên Phỉ",
+          title: "Nữ Tù Trưởng Kỵ Mã Tây Vực",
+          group: "Nữ",
+          region: "Tây Vực",
+          faction: "Liên Minh Ốc Đảo Tây Vực",
+          look: "Da mật ong khỏe khoắn, tóc xoăn nâu đen thả tung, trang phục Tây Vực thêu vàng đính lục lạc cổ chân, nụ cười hoang dã khiêu khích.",
+          persona: "Cảnh giới Nhất Lưu đỉnh phong. Phóng khoáng, hiếu chiến, khinh ghét lễ giáo rườm rà; nắm tuyến chiến mã Tây Vực và chỉ phục người thắng nàng.",
+          dynamic: "Nóng bỏng, thẳng thắn và giàu tính cạnh tranh; thích đọ sức ngay trên nhuyễn tháp và đòi hỏi sự đáp trả ngang tầm.",
+          stats: { sung_ai: 30, tam_y: 25, da_tam: 55, quy_phuc: 20 }
+        },
+        {
+          name: "Lâm Tố Tâm",
+          title: "Nữ Quan Khâm Thiên Giám · Mật Thuật Sư",
+          group: "Nữ",
+          region: "Kinh Thành",
+          faction: "Khâm Thiên Giám",
+          look: "Mảnh mai tựa liễu, đạo bào trắng viền vàng nhạt, mắt đen sâu như tinh tú, đầu ngón tay lạnh buốt, thoảng mùi trầm hương cổ.",
+          persona: "Nắm bí thuật quan tướng và kỳ môn trận pháp. Nhìn thấu nhiều dòng chảy ngầm trong triều nhưng nói năng úp mở; thân thể yếu vì phản phệ mật thuật.",
+          dynamic: "Mềm mại, ma mị và nhạy cảm đặc biệt với hơi ấm; hay thì thầm những lời nửa tiên tri nửa tỏ tình trong hơi thở gấp.",
+          stats: { sung_ai: 35, tam_y: 40, da_tam: 35, quy_phuc: 60 }
+        },
+        {
+          name: "Thái Phó Bùi Kính Chi",
+          title: "Lão Thần Ba Triều · Đầu Sỏ Thế Gia",
+          group: "Rival",
+          region: "Kinh Thành",
+          faction: "Thế Gia Cựu Triều",
+          look: "Râu bạc chỉnh tề, tử bào đại thần uy nghiêm, ánh mắt già dặn thâm trầm sau cặp mày trắng.",
+          persona: "Nắm chặt phe văn thần bảo thủ trong Lục Bộ; bề ngoài tôn kính lễ pháp nhưng luôn tìm cách kìm kẹp quyền lực của bạn và cài người vào hậu cung.",
+          dynamic: "Đối thủ chính trị lão luyện trên triều đường — cần bằng chứng thép hoặc phân hóa thế gia mới có thể lay chuyển.",
+          stats: null
+        },
+        {
+          name: "Phục Càn Giáo Chủ",
+          title: "Thủ Lĩnh Ẩn Danh Trong Bóng Tối",
+          group: "Rival",
+          region: "U Minh",
+          faction: "Phục Càn Hội",
+          look: "Chưa từng lộ chân diện trước triều đình; chỉ xuất hiện qua truyền đơn mật, ấn ký hắc thiết và các vụ ám sát.",
+          persona: "Đầu sỏ phong trào nam quyền cực đoan, kích động dân biến, thuê sát thủ Ly Hồn Cốc và buôn lậu độc dược Nam Cương nhằm lật đổ Phượng Luật.",
+          dynamic: "Mối đe dọa ngầm nguy hiểm nhất với Dân Tâm và Ổn Định Triều Cục.",
+          stats: null
+        },
+        {
+          name: "A Sử Na Hắc Thiết",
+          title: "Đại Hãn Thiết Lang Hãn Quốc",
+          group: "Rival",
+          region: "Bắc Cương",
+          faction: "Thiết Lang Hãn Quốc",
+          look: "Áo choàng lông sói đen, giáp sắt nặng, ánh mắt tàn bạo của bậc bá chủ thảo nguyên.",
+          persona: "Chúa tể thiết huyết Bắc Địch, coi nữ chế Đại Chu là nỗi nhục và liên tục quấy phá Nhạn Môn Quan cũng như gây sức ép lên Tây Vực.",
+          dynamic: "Mối đe dọa quân sự trực diện ngoài biên ải; chỉ hiểu ngôn ngữ của đao kiếm và lợi ích.",
+          stats: null
+        },
+        {
+          name: "Trưởng Công Chúa Chu Ngọc Nghi",
+          title: "Tôn Thất Hoàng Triều",
+          group: "Rival",
+          region: "Kinh Thành",
+          faction: "Hoàng Thất Tôn Thất",
+          look: "Trang phục hoàng gia lộng lẫy sắc đỏ rượu, trâm phượng chín đuôi, nụ cười tao nhã nhưng sắc lạnh.",
+          persona: "Nữ nhân sắc sảo đầy dã tâm của hoàng thất, nuôi phủ binh riêng và tai mắt trong kinh thành; luôn chờ bạn sẩy chân để thay thế vị trí.",
+          dynamic: "Đối thủ ngang hàng về mưu lược cung đình — vừa có thể tạm liên minh chống ngoại địch, vừa có thể trở mặt bất cứ lúc nào.",
+          stats: null
+        }
+      ];
+
+      const COMMANDS = [
+        { cmd: "/hud", desc: "Xem bảng 5 Trục Quyền Lực, Thể Trạng, Võ Học và Tín Vật đang giữ." },
+        { cmd: "/harem", desc: "Xem Sổ Phượng Các Hậu Cung: toàn bộ Nam Phi & Nữ Phi kèm 4 chỉ số Sủng Ái · Tâm Ý · Dã Tâm · Quy Phục." },
+        { cmd: "/court", desc: "Xem Triều Cục & Thế Lực Đại Chu cùng các biến động đã lộ diện." },
+        { cmd: "/map", desc: "Xem Bản Đồ 6 Vùng Lãnh Thổ Đại Chu và vị trí hiện tại của bạn." },
+        { cmd: "/dossier", desc: "Xem Hồ Sơ các nhân vật đã chạm trán (chỉ hiện thông tin bạn đã biết trong truyện)." },
+        { cmd: "/chronicle", desc: "Xem Biên Niên Sử các biến cố triều chính, chiến sự và cung đấu gần nhất." },
+        { cmd: "/nsfw vừa", desc: "Đổi mức NSFW: /nsfw nhẹ (16+) · /nsfw vừa (R18 mặc định) · /nsfw nặng (R21+) · /nsfw off · /nsfw on." },
+        { cmd: "/dark vừa", desc: "Chỉnh độ khốc liệt triều cục & cung đấu: /dark nhẹ · /dark vừa · /dark nặng." },
+        { cmd: "/tua 3 ngày", desc: "Tua nhanh thời gian, hành trình hoặc nhảy tới mốc sự kiện (vd: /tua tới buổi đại triều)." },
+        { cmd: "/length 2", desc: "Đổi độ dài lượt truyện: /length 1 (Gọn) · /length 2 (Vừa) · /length 3 (Đại cảnh)." },
+        { cmd: "/recap", desc: "Tóm tắt nhanh tình hình quyền lực, hậu cung và mối nguy gần nhất." },
+        { cmd: "/gm ", desc: "Hỏi riêng Quản Trò về luật chơi hoặc bối cảnh ngoài truyện mà không đẩy cảnh." }
+      ];
+
+      const CS_PART_1 = `(OOC: LỆNH CHUYỂN SINH — TỔNG KẾT TOÀN BỘ HỒ SƠ ĐỂ CHUYỂN PHÒNG CHAT MỚI)
+
+Hãy DỪNG CÂU CHUYỆN NGAY TẠI ĐÂY.
+- KHÔNG đẩy cốt truyện thêm, KHÔNG viết tiếp cảnh hay hành động mới.
+- KHÔNG dùng bất kỳ thẻ XML nào trong toàn bộ bản tổng kết này (chỉ dùng văn bản thuần, đề mục và gạch đầu dòng rõ ràng để tôi dễ đọc, kiểm tra và chỉnh sửa trước khi mang sang phòng chat mới).
+- TUYỆT ĐỐI KHÔNG tóm tắt qua loa, KHÔNG gộp chung đại khái và KHÔNG bịa thêm chi tiết chưa từng xảy ra. Nếu có chi tiết nào không còn nhớ chắc chắn, ghi thẳng là [Chưa rõ - cần người chơi bổ sung].
+
+Hãy viết một bản HỒ SƠ CHUYỂN SINH thật đầy đủ, sắc nét và chính xác tuyệt đối theo đúng 10 MỤC dưới đây:
+
+I. MỐC THỜI GIAN, TRIỀU ĐẠI & VỊ TRÍ HIỆN TẠI (Số lượt, Niên hiệu Đại Chu, Mùa, Ngày, Canh giờ, Thời tiết, Vị trí)
+II. HỒ SƠ NHÂN VẬT NGƯỜI CHƠI & 5 TRỤC QUYỀN LỰC (Tên, Tôn hiệu, Tuổi đúng như khai báo/để trống, Tuyến Quyền Lực, Ngoại hình/Thương tích, Thể lực, Uy Quyền | Dân Tâm | Quân Lực | Ngân Khố | Ổn Định, Tín vật, Bí mật riêng)
+III. BIÊN NIÊN SỬ TRIỀU CHÍNH & HÀNH TRÌNH (Chia theo từng chặng rõ ràng)
+IV. SỔ HẬU CUNG / HẬU VIỆN (Từng Nam Phi & Nữ Phi: 4 chỉ số Sủng Ái/Tâm Ý/Dã Tâm/Quy Phục, vị trí, cung đấu, ký ức chung, ĐIỀU ĐÃ BIẾT và ĐIỀU TUYỆT ĐỐI CHƯA BIẾT)
+V. HỒ SƠ TRIỀU THẦN, ĐỒNG MINH & ĐỐI THỦ CHÍNH TRỊ (Kèm ranh giới ĐÃ BIẾT vs CHƯA BIẾT)
+VI. BẢN ĐỒ THẾ LỰC & TÌNH HÌNH 6 VÙNG ĐẠI CHU
+VII. CÁC ÂM MƯU, CUNG ĐẤU & MỐI NGUY ĐANG TREO LƠ LỬNG
+VIII. MẠNG LƯỚI TÌNH BÁO, VÕ HỌC, CỔ ĐỘC & TÀI NGUYÊN ĐẶC BIỆT
+IX. KHUNG HÌNH ĐÓNG BĂNG CỦA CẢNH HIỆN TẠI (Không gian, ai đang có mặt, trích nguyên 2–4 câu diễn biến cuối)
+X. GHI CHÚ VĂN PHONG, MỨC /nsfw, /dark, /length & THỎA THUẬN NGOÀI TRUYỆN`;
+
+      const CS_PART_2 = `(OOC: NẠP HỒ SƠ CHUYỂN SINH — TIẾP TỤC HÀNH TRÌNH TỪ PHÒNG CHAT CŨ)
+
+Dưới đây là toàn bộ HỒ SƠ CHUYỂN SINH 10 mục từ phòng chat trước. Hãy xử lý theo đúng 5 yêu cầu bắt buộc:
+1. Ghi nhận toàn bộ thông tin bên dưới là SỰ THẬT TUYỆT ĐỐI — không tự sửa, không xóa bỏ thương tích, dấu vết, biến cố cung đấu hay làm lệch 5 Trục Quyền Lực và 4 Chỉ Số Hậu Cung.
+2. Tuân thủ nghiêm ngặt ranh giới nhận thức theo đúng Mục IV & Mục V: mọi phi tần và triều thần chỉ biết phần ĐÃ BIẾT, tuyệt đối không biết phần CHƯA BIẾT.
+3. Giữ nguyên mức /nsfw, /dark, tuổi nhân vật người chơi (đúng như đã ghi hoặc để trống), tính khí từng nhân vật và mọi quy tắc nhập vai (cấm cướp hành động/thoại, cấm hỏi chọn A/B cuối lượt).
+4. Khôi phục chính xác 100% 5 Trục Quyền Lực, danh sách Hậu Cung, thế lực và trạng thái vào khối trạng thái cuối lượt.
+5. Tóm tắt nối nhịp thật gọn trong 2–3 câu ngay tại KHUNG HÌNH ĐÓNG BĂNG (Mục IX), rồi tiếp tục câu chuyện tự nhiên ngay đúng khoảnh khắc đó.
+
+--- BẮT ĐẦU HỒ SƠ CHUYỂN SINH ---
+
+[Dán toàn bộ bản Hồ Sơ Chuyển Sinh 10 mục từ phòng chat cũ vào đây]
+
+--- KẾT THÚC HỒ SƠ CHUYỂN SINH ---`;
+
+      // Helpers
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => Array.from(document.querySelectorAll(s));
+      let toastTimer = null;
+
+      function showToast(msg) {
+        const t = $("#toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(label || "Đã sao chép vào bộ nhớ tạm"));
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(label || "Đã sao chép vào bộ nhớ tạm");
+        }
+      }
+
+      // Render Regions
+      $("#regionsGrid").innerHTML = REGIONS.map((r) => `
+        <article class="card">
+          <span class="badge">${r.tag}</span>
+          <h3 style="margin-top:10px;">${r.name}</h3>
+          <p>${r.desc}</p>
+        </article>
+      `).join("");
+
+      // Render Paths
+      $("#pathsGrid").innerHTML = PATHS.map((p) => `
+        <article class="card path-card">
+          <div>
+            <span class="badge badge-gold">Tôn xưng: ${p.address}</span>
+            <h3 style="margin-top:10px;">${p.title}</h3>
+            <p style="font-size:0.88rem; margin-bottom:10px;"><strong>Khởi đầu:</strong> ${p.spot}</p>
+            <div class="path-axes">${p.axes}</div>
+            <div class="path-meta" style="margin-top:12px;">
+              <div><strong>Điểm mạnh:</strong> ${p.strength}</div>
+              <div><strong>Áp lực:</strong> ${p.pressure}</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline choose-path-btn" data-path="${p.id}">
+            Chọn tuyến này để tạo hồ sơ
+          </button>
+        </article>
+      `).join("");
+
+      $$(".choose-path-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          $("#fPath").value = btn.dataset.path;
+          updateProfilePreview();
+          $("#tao-ho-so").scrollIntoView({ behavior: "smooth" });
+          showToast("Đã chọn tuyến: " + btn.dataset.path);
+        });
+      });
+
+      // Render Characters + Filter
+      let activeGroup = "all";
+      function renderCharacters() {
+        const regionVal = $("#regionFilter").value;
+        const q = $("#searchInput").value.trim().toLowerCase();
+        const filtered = CHARACTERS.filter((c) => {
+          const matchGroup = activeGroup === "all" || c.group === activeGroup;
+          const matchRegion = regionVal === "all" || c.region === regionVal;
+          const hay = (c.name + " " + c.title + " " + c.faction + " " + c.persona).toLowerCase();
+          return matchGroup && matchRegion && (!q || hay.includes(q));
+        });
+
+        const grid = $("#charGrid");
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center;"><p>Không tìm thấy nhân vật khớp bộ lọc hiện tại.</p></div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map((c) => {
+          const badgeClass = c.group === "Nam" ? "badge-crimson" : c.group === "Nữ" ? "badge-gold" : "";
+          const groupLabel = c.group === "Nam" ? "Nam Phi" : c.group === "Nữ" ? "Nữ Phi" : "Triều Cục";
+          const bars = c.stats ? `
+            <div class="mini-bars">
+              <div class="bar-row"><div class="bar-label"><span>Sủng Ái</span><span>${c.stats.sung_ai}</span></div><div class="bar-track"><div class="bar-fill" style="width:${c.stats.sung_ai}%"></div></div></div>
+              <div class="bar-row"><div class="bar-label"><span>Tâm Ý</span><span>${c.stats.tam_y}</span></div><div class="bar-track"><div class="bar-fill gold" style="width:${c.stats.tam_y}%"></div></div></div>
+              <div class="bar-row"><div class="bar-label"><span>Dã Tâm</span><span>${c.stats.da_tam}</span></div><div class="bar-track"><div class="bar-fill" style="width:${c.stats.da_tam}%"></div></div></div>
+              <div class="bar-row"><div class="bar-label"><span>Quy Phục</span><span>${c.stats.quy_phuc}</span></div><div class="bar-track"><div class="bar-fill gold" style="width:${c.stats.quy_phuc}%"></div></div></div>
+            </div>` : `<div style="padding-top:8px; border-top:1px dashed var(--border); font-size:0.82rem; color:var(--crimson); font-weight:600;">Thế lực đối trọng trên chính trường</div>`;
+
+          return `
+            <article class="card char-card" tabindex="0" data-name="${c.name}">
+              <div class="char-top">
+                <div>
+                  <h3 class="char-title">${c.name}</h3>
+                  <div class="char-role">${c.title}</div>
+                </div>
+                <span class="badge ${badgeClass}">${groupLabel}</span>
+              </div>
+              <div style="font-size:0.82rem; color:var(--ink-muted);">${c.faction} · ${c.region}</div>
+              <p>${c.persona}</p>
+              ${bars}
+            </article>
+          `;
+        }).join("");
+
+        $$(".char-card").forEach((card) => {
+          const open = () => openCharModal(card.dataset.name);
+          card.addEventListener("click", open);
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+          });
+        });
+      }
+
+      function openCharModal(name) {
+        const c = CHARACTERS.find((x) => x.name === name);
+        if (!c) return;
+        const groupLabel = c.group === "Nam" ? "Nam Phi · Hậu Cung" : c.group === "Nữ" ? "Nữ Phi · Hậu Cung" : "Đối Thủ Triều Cục";
+        const statsBlock = c.stats ? `
+          <div class="modal-section">
+            <h4>Chỉ Số Hậu Cung Khởi Điểm</h4>
+            <div class="mini-bars" style="border-top:none; padding-top:4px;">
+              <div class="bar-row"><div class="bar-label"><span>Sủng Ái</span><span>${c.stats.sung_ai}/100</span></div><div class="bar-track"><div class="bar-fill" style="width:${c.stats.sung_ai}%"></div></div></div>
+              <div class="bar-row"><div class="bar-label"><span>Tâm Ý</span><span>${c.stats.tam_y}/100</span></div><div class="bar-track"><div class="bar-fill gold" style="width:${c.stats.tam_y}%"></div></div></div>
+              <div class="bar-row"><div class="bar-label"><span>Dã Tâm</span><span>${c.stats.da_tam}/100</span></div><div class="bar-track"><div class="bar-fill" style="width:${c.stats.da_tam}%"></div></div></div>
+              <div class="bar-row"><div class="bar-label"><span>Quy Phục</span><span>${c.stats.quy_phuc}/100</span></div><div class="bar-track"><div class="bar-fill gold" style="width:${c.stats.quy_phuc}%"></div></div></div>
+            </div>
+          </div>` : "";
+
+        $("#modalBody").innerHTML = `
+          <span class="badge badge-crimson">${groupLabel}</span>
+          <h3 id="modalTitle" style="font-family:var(--font-serif); font-size:1.6rem; margin:10px 0 4px;">${c.name}</h3>
+          <div style="color:var(--gold); font-weight:600; margin-bottom:10px;">${c.title} · ${c.faction} (${c.region})</div>
+          <div class="modal-section"><h4>Diện Mạo & Khí Chất</h4><p>${c.look}</p></div>
+          <div class="modal-section"><h4>Tính Cách & Vai Trò</h4><p>${c.persona}</p></div>
+          <div class="modal-section"><h4>Tương Tác Quyền Lực & Phòng The</h4><p>${c.dynamic}</p></div>
+          ${statsBlock}
+          <p style="margin-top:16px; font-size:0.82rem; color:var(--ink-muted); font-style:italic;">Mọi bí mật sâu kín của nhân vật này đều được giữ kín để bạn tự mình điều tra và khám phá trong hành trình.</p>
+        `;
+        $("#charModal").classList.add("open");
+      }
+
+      function closeModal() { $("#charModal").classList.remove("open"); }
+      $("#modalClose").addEventListener("click", closeModal);
+      $("#charModal").addEventListener("click", (e) => { if (e.target === $("#charModal")) closeModal(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+      $$(".filter-pills .pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          $$(".filter-pills .pill").forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          activeGroup = pill.dataset.filter;
+          renderCharacters();
+        });
+      });
+      $("#regionFilter").addEventListener("change", renderCharacters);
+      $("#searchInput").addEventListener("input", renderCharacters);
+      renderCharacters();
+
+      // Render Commands
+      $("#commandsBody").innerHTML = COMMANDS.map((item) => `
+        <tr>
+          <td><code class="cmd-code">${item.cmd}</code></td>
+          <td>${item.desc}</td>
+          <td><button type="button" class="copy-mini" data-cmd="${item.cmd}">Sao chép</button></td>
+        </tr>
+      `).join("");
+      $$(".copy-mini").forEach((btn) => {
+        btn.addEventListener("click", () => copyText(btn.dataset.cmd, "Đã sao chép lệnh: " + btn.dataset.cmd));
+      });
+
+      // Profile Builder (Age strictly optional / never hardcoded)
+      function buildProfileText() {
+        const v = (id, fallback) => {
+          const val = $(id).value.trim();
+          return val || fallback;
+        };
+        const ageVal = $("#fAge").value.trim();
+        return `[HỒ SƠ NHÂN VẬT — BẮT ĐẦU HÀNH TRÌNH]
+- Tên & Tôn hiệu: ${v("#fName", "(Tự điền tên & tôn hiệu của bạn)")}
+- Giới tính: Nữ
+- Tuổi: ${ageVal}
+- Tuyến Quyền Lực khởi điểm: ${$("#fPath").value}
+- Ngoại hình & Khí chất: ${v("#fAppearance", "(Tự mô tả diện mạo, phục sức, khí chất)")}
+- Tính cách & Phong cách cầm quyền: ${v("#fPersonality", "(Tự mô tả phong cách cầm quyền)")}
+- Sở trường (Mưu lược / Võ học / Y độc / Chính sự): ${v("#fSkill", "(Tự chọn sở trường)")}
+- Quá khứ ngắn (Backstory): ${v("#fBackstory", "(Tự điền ngắn gọn con đường lên nắm quyền)")}
+- Thiết lập Hậu Cung / Hậu Viện ban đầu: ${$("#fHarem").value}
+- Bí mật riêng (tùy chọn — mọi nhân vật trong thế giới sẽ không tự biết): ${v("#fSecret", "(Không / Tự điền nếu muốn)")}`;
+      }
+
+      function updateProfilePreview() {
+        $("#profilePreview").textContent = buildProfileText();
+      }
+      ["#fName", "#fPath", "#fAge", "#fAppearance", "#fPersonality", "#fSkill", "#fHarem", "#fBackstory", "#fSecret"].forEach((id) => {
+        $(id).addEventListener("input", updateProfilePreview);
+        $(id).addEventListener("change", updateProfilePreview);
+      });
+      updateProfilePreview();
+      $("#copyProfileBtn").addEventListener("click", () => copyText(buildProfileText(), "Đã sao chép Hồ Sơ Nhân Vật!"));
+
+      // Chuyen Sinh Tabs
+      $("#cs1Text").textContent = CS_PART_1;
+      $("#cs2Text").textContent = CS_PART_2;
+      $$("[data-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          $$("[data-tab]").forEach((b) => b.classList.remove("active"));
+          $$(".tab-panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          $("#tab-" + btn.dataset.tab).classList.add("active");
+        });
+      });
+      $$("[data-copy-target]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const el = $("#" + btn.dataset.copyTarget);
+          copyText(el.textContent, "Đã sao chép mẫu Chuyển Sinh!");
+        });
+      });
+
+      // Theme Toggle (Giấy Tuyên Sáng <-> Cung Đình Đêm)
+      const root = document.documentElement;
+      const savedTheme = localStorage.getItem("pql_theme");
+      if (savedTheme === "dark") {
+        root.setAttribute("data-theme", "dark");
+        $("#themeLabel").textContent = "Giấy Tuyên Sáng";
+      }
+      $("#themeToggle").addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("pql_theme", next);
+        $("#themeLabel").textContent = next === "dark" ? "Giấy Tuyên Sáng" : "Cung Đình Đêm";
+      });
+    })();
+  </script>
+</body>
+</html>
